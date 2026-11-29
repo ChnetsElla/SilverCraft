@@ -30,7 +30,7 @@ dependencies {
 
 	// Fabric API. This is technically optional, but you probably want it anyway.
 	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
-	implementation files("libs/lighthlib-fabric-bata-niris-v1.0.jar")
+	implementation files("libs/lighthlib-fabric-beta-niris-v1.4.jar")
 }
 
 processResources {

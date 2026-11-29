@@ -9,6 +9,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.state.properties.BlockSetType;
 
 public class ModItemGroup {
     public static ResourceKey<CreativeModeTab> create(String name) {
@@ -38,6 +39,7 @@ public class ModItemGroup {
             output.accept(ModBlocks.OXIDATION_RAW_SILVER_BLOCK);
             output.accept(ModBlocks.SILVER_BLOCK);
             output.accept(ModBlocks.OXIDATION_SILVER_BLOCK);
+            output.accept(ModItems.BLUE_CHARCOAL);
             output.accept(ModItems.RAW_SILVER);
             output.accept(ModItems.SILVER_INGOT);
             output.accept(ModItems.SILVER_NUGGET);
@@ -56,12 +58,22 @@ public class ModItemGroup {
             output.accept(ModItems.SILVER_LEGGINGS);
             output.accept(ModItems.SILVER_BOOTS);
             output.accept(ModItems.SILVER_TORCH);
+            output.accept(ModItems.SILVER_HORSE_ARMOR);
+            output.accept(ModItems.SILVER_WOLF_ARMOR);
             output.accept(ModBlocks.SILVER_LANTERN);
             output.accept(ModBlocks.SILVER_CHAIN);
             output.accept(ModItems.SILVER_APPLE);
+            output.accept(ModItems.ENCHANTED_SILVER_APPLE);
+            output.accept(ModItems.SILVER_BEETROOT);
+            output.accept(ModItems.RED_TORCH);
+            output.accept(ModItems.GREEN_TORCH);
+            output.accept(ModItems.BLUE_TORCH);
+            output.accept(ModBlocks.SILVER_DOOR);
+            output.accept(ModBlocks.SILVER_TRAPDOOR);
         }) .build();
 
     public static void initialize() {
         Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, SILVER_GROUP, SILVER_TAB);
+        BlockSetType type = ModBlockSetTypes.SILVER;
     }
 }

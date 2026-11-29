@@ -5,12 +5,13 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.entity.AbstractFurnaceBlockEntity;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+
+import com.silvercraft.silvercraft.ModItems;
 
 @Mixin(AbstractFurnaceBlockEntity.class)
 public class AbstractFurnaceBlockEntityMixin {
@@ -21,7 +22,6 @@ public class AbstractFurnaceBlockEntityMixin {
         Identifier.fromNamespaceAndPath("silvercraft", "impure_silver_items")
     );
 
-    // 【完美匹配源码的签名】：(NonNullList, int, ItemStack)
     @Inject(
         method = "canBurn(Lnet/minecraft/core/NonNullList;ILnet/minecraft/world/item/ItemStack;)Z", 
         at = @At("HEAD"), 
@@ -33,14 +33,15 @@ public class AbstractFurnaceBlockEntityMixin {
             ItemStack burnResult, 
             CallbackInfoReturnable<Boolean> cir) {
 
-        // 确保物品列表至少有输入槽(0)和燃料槽(1)
-        if (items.size() < 2) return;
+        // 确保物品列表至少有输入槽(1)和燃料槽(1)
+        if (items.size() < 3) return;
 
+        // 槽位布局：0=输入槽，1=燃料槽，2=结果槽
         ItemStack input = items.get(0);
         ItemStack fuel = items.get(1);
 
-        // 规则：如果输入的是秽银，但燃料不是木炭，直接返回 false 阻止烧炼
-        if (input.is(IMPURE_SILVER_TAG) && !fuel.is(Items.CHARCOAL)) {
+        // 规则：如果输入的是秽银，但燃料不是兰炭，直接返回 false 阻止烧炼
+        if (input.is(IMPURE_SILVER_TAG) && !fuel.is(ModItems.BLUE_CHARCOAL)) {
             cir.setReturnValue(false);
         }
     }

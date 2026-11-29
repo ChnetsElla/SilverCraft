@@ -17,6 +17,10 @@ public class ModItemIds {
 
     public static final ResourceKey<Item> SILVER_APPLE = create("silver_apple");
 
+    public static final ResourceKey<Item> ENCHANTED_SILVER_APPLE = create("enchanted_silver_apple");
+
+    public static final ResourceKey<Item> SILVER_BEETROOT = create("silver_beetroot");
+
     //银系基础物品
 
     public static final ResourceKey<Item> RAW_SILVER = create("raw_silver");
@@ -58,4 +62,18 @@ public class ModItemIds {
 
 
     public static final ResourceKey<Item> SILVER_TORCH = create("silver_torch");
+
+    public static final ResourceKey<Item> BLUE_CHARCOAL = create("blue_charcoal");
+
+
+    public static final ResourceKey<Item> SILVER_HORSE_ARMOR = create("silver_horse_armor");
+
+    public static final ResourceKey<Item> SILVER_WOLF_ARMOR = create("silver_wolf_armor");
+
+    public static final ResourceKey<Item> RED_TORCH = create("red_torch");
+
+    public static final ResourceKey<Item> GREEN_TORCH = create("green_torch");
+
+    public static final ResourceKey<Item> BLUE_TORCH = create("blue_torch");
+
 }

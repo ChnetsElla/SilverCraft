@@ -52,4 +52,21 @@ public class ModBlockIds {
 
     public static final ResourceKey<Block> OXIDATION_SILVER_BLOCK = create("oxidation_silver_block");
 
+    public static final ResourceKey<Block> SILVER_DOOR = create("silver_door");
+
+    public static final ResourceKey<Block> SILVER_TRAPDOOR = create("silver_trapdoor");
+
+
+    public static final ResourceKey<Block> RED_TORCH = create("red_torch");
+
+    public static final ResourceKey<Block> GREEN_TORCH = create("green_torch");
+
+    public static final ResourceKey<Block> BLUE_TORCH = create("blue_torch");
+
+    public static final ResourceKey<Block> RED_WALL_TORCH = create("red_wall_torch");
+
+    public static final ResourceKey<Block> GREEN_WALL_TORCH = create("green_wall_torch");
+
+    public static final ResourceKey<Block> BLUE_WALL_TORCH = create("blue_wall_torch");
+
 }

@@ -40,8 +40,9 @@ public class SilverCraft implements ModInitializer, ClientModInitializer, DataGe
         ModParticles.initialize();
         ModPotions.initialize();
         SilverServerMonsterHandler.register();
-        ModItemGroup.initialize(); 
-        
+        SilverArmorGuard.register();
+        ModItemGroup.initialize();
+
 	}
 
 	@Environment(EnvType.CLIENT)
@@ -74,6 +75,7 @@ public class SilverCraft implements ModInitializer, ClientModInitializer, DataGe
         SilverArmorGlowFeature.register();
 
         ModToolMaterials.registerClientTooltips();
+        ModArmorMaterials.registerClientArmortips();
     }
 
     /**
@@ -88,10 +90,9 @@ public class SilverCraft implements ModInitializer, ClientModInitializer, DataGe
         FabricDataGenerator.Pack pack = fabricDataGenerator.createPack();
         
         // 示例：添加进度提供器
-        // 这行代码被注释掉了，如果要添加进度表数据，可以取消注释
 //        pack.addProvider(ModAdvancementProvider::new); 
         // 添加方块战利品表提供器，用于生成方块的战利品表数据
-		pack.addProvider(ModBlockLootTableProvider::new);
+//		pack.addProvider(ModBlockLootTableProvider::new);
     }
 
 	public static Identifier id(String path) {

@@ -1,5 +1,6 @@
 package com.silvercraft.silvercraft;
 
+import java.util.List;
 import java.util.Optional;
 import java.util.function.Function;
 
@@ -20,9 +21,11 @@ import net.minecraft.world.food.Foods;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemUseAnimation;
+import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.StandingAndWallBlockItem;
 import net.minecraft.world.item.component.Compostable;
 import net.minecraft.world.item.component.Consumable;
+import net.minecraft.world.item.component.Consumables;
 import net.minecraft.world.item.component.CookingFuel;
 import net.minecraft.world.item.component.PiercingWeapon;
 import net.minecraft.world.item.component.SwingAnimation;
@@ -74,26 +77,27 @@ public class ModItems {
     public static final Item SUSPICIOUS_SUBSTANCE = register(ModItemIds.SUSPICIOUS_SUBSTANCE, Item::new, new Item.Properties()
         .component(DataComponents.COMPOSTABLE,new Compostable(new ResolvableInt.Constant(100)))
         .component(DataComponents.COOKING_FUEL,  new CookingFuel(new ResolvableInt.Constant(120 * 20),new ResolvableFloat.Constant(1.0f)))
-    );
+        );
 
     public static final Item SILVER_APPLE = register(ModItemIds.SILVER_APPLE, Item::new , new Item.Properties()
-        .component(DataComponents.FOOD, new FoodProperties
-            .Builder()
-            .nutrition(10)
-            .saturationModifier(0.3f)
-            .alwaysEdible()
-            .build()
-        )
-        .component(DataComponents.CONSUMABLE, Consumable
+        .food(new FoodProperties.Builder().nutrition(4).saturationModifier(1.2f).alwaysEdible().build(), Consumable
             .builder()
-            .consumeSeconds(1.5f)
-            .animation(ItemUseAnimation.EAT)
-            .sound(SoundEvents.ARMOR_EQUIP_CHAIN)
-            .soundAfterConsume(SoundEvents.BREEZE_WIND_CHARGE_BURST)
-            .hasConsumeParticles(true)
-            .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.POISON,700,1),1.0f))
-            .build()
-        ));
+            .onConsume(new ApplyStatusEffectsConsumeEffect(List.of(new MobEffectInstance(MobEffects.SPEED, 100, 0), new MobEffectInstance(MobEffects.JUMP_BOOST, 100, 0), new MobEffectInstance(MobEffects.ABSORPTION, 2400, 0))))
+            .build())
+        );
+    
+    public static final Item ENCHANTED_SILVER_APPLE = register(ModItemIds.ENCHANTED_SILVER_APPLE, Item::new , new Item.Properties()
+        .rarity(Rarity.RARE)
+        .food(new FoodProperties.Builder().nutrition(8).saturationModifier(1.2f).alwaysEdible().build(), Consumable
+            .builder()
+            .onConsume(new ApplyStatusEffectsConsumeEffect(List.of(new MobEffectInstance(MobEffects.SPEED, 100, 1), new MobEffectInstance(MobEffects.JUMP_BOOST, 100, 1), new MobEffectInstance(MobEffects.ABSORPTION, 2400, 1), new MobEffectInstance(MobEffects.REGENERATION, 100, 1))))
+            .build())
+        
+        .component(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true)
+        );
+    
+    public static final Item SILVER_BEETROOT = register(ModItemIds.SILVER_BEETROOT, Item::new , new Item.Properties()
+        .food(new FoodProperties.Builder().nutrition(12).saturationModifier(0.1f).build()));
 
     public static final Item RAW_SILVER = register(ModItemIds.RAW_SILVER, Item::new , new Item.Properties());
 
@@ -160,6 +164,10 @@ public class ModItems {
 
     public static final Item OXIDATION_SILVER_INGOT = register(ModItemIds.OXIDATION_SILVER_INGOT,Item::new, new Item.Properties());
 
+    public static final Item BLUE_CHARCOAL = register(ModItemIds.BLUE_CHARCOAL, Item::new, new Item.Properties()
+        .component(DataComponents.COOKING_FUEL,  new CookingFuel(new ResolvableInt.Constant(120 * 20),new ResolvableFloat.Constant(1.0f)))
+    );
+
 
     public static final Item SILVER_TORCH = register(
         ModItemIds.SILVER_TORCH, 
@@ -173,5 +181,51 @@ public class ModItems {
            
         new Item.Properties().useBlockDescriptionPrefix() 
     );
+
+    public static final Item RED_TORCH = register(
+        ModItemIds.RED_TORCH, 
+            
+        (properties) -> new StandingAndWallBlockItem(
+        ModBlocks.RED_TORCH,       // 地面火把
+        ModBlocks.RED_WALL_TORCH,  // 墙面火把
+        Direction.DOWN,               // 墙面附着方向（原版火把固定朝下）
+        properties
+        ),
+           
+        new Item.Properties().useBlockDescriptionPrefix() 
+    );
+
+    public static final Item GREEN_TORCH = register(
+        ModItemIds.GREEN_TORCH, 
+            
+        (properties) -> new StandingAndWallBlockItem(
+        ModBlocks.GREEN_TORCH,       // 地面火把
+        ModBlocks.GREEN_WALL_TORCH,  // 墙面火把
+        Direction.DOWN,               // 墙面附着方向（原版火把固定朝下）
+        properties
+        ),
+           
+        new Item.Properties().useBlockDescriptionPrefix() 
+    );
+
+    public static final Item BLUE_TORCH = register(
+        ModItemIds.BLUE_TORCH, 
+            
+        (properties) -> new StandingAndWallBlockItem(
+        ModBlocks.BLUE_TORCH,       // 地面火把
+        ModBlocks.BLUE_WALL_TORCH,  // 墙面火把
+        Direction.DOWN,               // 墙面附着方向（原版火把固定朝下）
+        properties
+        ),
+           
+        new Item.Properties().useBlockDescriptionPrefix() 
+    );
+
+    public static final Item SILVER_HORSE_ARMOR = register(ModItemIds.SILVER_HORSE_ARMOR, Item::new, new Item.Properties()
+        .horseArmor(ModArmorMaterials.SILVER_MATERIAL)
+    );
     
+    public static final Item SILVER_WOLF_ARMOR = register(ModItemIds.SILVER_WOLF_ARMOR, Item::new, new Item.Properties()
+        .wolfArmor(ModArmorMaterials.SILVER_MATERIAL)
+    );
 }

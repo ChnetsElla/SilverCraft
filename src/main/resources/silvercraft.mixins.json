@@ -9,7 +9,11 @@
 		"MobTickMixin",
 		"MeleeAttackMixin",
 		"SkeletonShootMixin",
-		"DrownedShootMixin"
+		"DrownedShootMixin",
+		"PoisonEffectMixin"
+	],
+	"client": [
+		"HudMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

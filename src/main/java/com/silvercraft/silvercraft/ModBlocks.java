@@ -1,6 +1,5 @@
 package com.silvercraft.silvercraft;
 
-import com.lighthlib.LightHLib;
 import com.lighthlib.api.HLight;
 import com.lighthlib.api.HLightBlockProperties;
 import com.lighthlib.api.HLightDrop;
@@ -11,22 +10,31 @@ import java.util.function.Function;
 import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
 import net.fabricmc.fabric.api.biome.v1.BiomeSelectors;
 import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
+import net.fabricmc.fabric.api.object.builder.v1.block.type.BlockSetTypeBuilder;
 import net.minecraft.core.Registry;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.ChainBlock;
+import net.minecraft.world.level.block.DoorBlock;
 import net.minecraft.world.level.block.LanternBlock;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.TorchBlock;
+import net.minecraft.world.level.block.TrapDoorBlock;
 import net.minecraft.world.level.block.WallTorchBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.state.properties.BlockSetType;
 import net.minecraft.world.level.levelgen.GenerationStep;
+import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
 
 public class ModBlocks {
@@ -149,6 +157,12 @@ public class ModBlocks {
     public static Block SILVER_TORCH;
     public static Block SILVER_WALL_TORCH;
     public static Block SILVER_LANTERN;
+    public static Block RED_TORCH;
+    public static Block GREEN_TORCH;
+    public static Block BLUE_TORCH;
+    public static Block RED_WALL_TORCH;
+    public static Block GREEN_WALL_TORCH;
+    public static Block BLUE_WALL_TORCH;
 
     // 2. 写一个在 onInitialize 阶段调用的注册方法
     public static void registerBlocks() {
@@ -160,8 +174,9 @@ public class ModBlocks {
             new HLightDrop()
                 .HlightLevel(state -> 17)
                 .HLightColor("#FFFFFF")
-                .intensityCurve(LightCurve.MAGIC_EASE) // 原版风格
-                .colorCurve(LightCurve.MAGIC_EASE) // 原版风格
+                .colorCurve(LightCurve.VANILLA)
+                .intensityCurve(LightCurve.VANILLA)
+                
         ));
 
         // 创建灯笼光源对象（等级 18，纯白，原版线性衰减）
@@ -170,9 +185,126 @@ public class ModBlocks {
             new HLightDrop()
                 .HlightLevel(state -> 18)
                 .HLightColor("#FFFFFF")
-                .intensityCurve(LightCurve.MAGIC_EASE)
-                .colorCurve(LightCurve.MAGIC_EASE)
+                .colorCurve(LightCurve.VANILLA)
+                .intensityCurve(LightCurve.VANILLA)
         ));
+
+        HLight red_torch = HLight.register(new HLight(
+            ResourceKey.create(HLight.REGISTRY_KEY, SilverCraft.id("red_torch_light")),
+            new HLightDrop()
+                .HlightLevel(state -> 30)
+                .HLightColor("#FF0000")
+                .colorCurve(LightCurve.VANILLA)
+                .intensityCurve(LightCurve.VANILLA)
+        ));
+
+        HLight green_torch = HLight.register(new HLight(
+            ResourceKey.create(HLight.REGISTRY_KEY, SilverCraft.id("green_torch_light")),
+            new HLightDrop()
+                .HlightLevel(state -> 30)
+                .HLightColor("#00FF00")
+                .colorCurve(LightCurve.VANILLA)
+                .intensityCurve(LightCurve.VANILLA)
+        ));
+
+        HLight blue_torch = HLight.register(new HLight(
+            ResourceKey.create(HLight.REGISTRY_KEY, SilverCraft.id("blue_torch_light")),
+            new HLightDrop()
+                .HlightLevel(state -> 30)
+                .HLightColor("#0000FF")
+                .colorCurve(LightCurve.VANILLA)
+                .intensityCurve(LightCurve.VANILLA)
+        ));
+
+        //red-torch
+        BlockBehaviour.Properties redtorchProps = BlockBehaviour.Properties.of()
+            .noCollision()
+            .instabreak()
+            .sound(SoundType.WOOD)
+            .noOcclusion()
+            .pushReaction(PushReaction.POPPED);
+            
+        redtorchProps = ((HLightBlockProperties) redtorchProps).setHLightEntity(red_torch);
+        RED_TORCH = register(ModBlockIds.RED_TORCH, 
+            SilverTorchBlock::new, 
+            redtorchProps, 
+            false 
+        );
+
+        //red-wall-torch
+        BlockBehaviour.Properties redwalltorchProps = BlockBehaviour.Properties.of()
+            .noCollision()
+            .instabreak()
+            .sound(SoundType.WOOD)
+            .noOcclusion()
+            .pushReaction(PushReaction.POPPED);
+            
+        redwalltorchProps = ((HLightBlockProperties) redwalltorchProps).setHLightEntity(red_torch);
+        RED_WALL_TORCH = register(ModBlockIds.RED_WALL_TORCH, 
+            SilverWallTorchBlock::new, 
+            redwalltorchProps, 
+            false 
+        );
+
+        //green-torch
+        BlockBehaviour.Properties greentorchProps = BlockBehaviour.Properties.of()
+            .noCollision()
+            .instabreak()
+            .sound(SoundType.WOOD)
+            .noOcclusion()
+            .pushReaction(PushReaction.POPPED);
+            
+        greentorchProps = ((HLightBlockProperties) greentorchProps).setHLightEntity(green_torch);
+        GREEN_TORCH = register(ModBlockIds.GREEN_TORCH, 
+            SilverTorchBlock::new, 
+            greentorchProps, 
+            false 
+        );
+
+        //green-wall-torch
+        BlockBehaviour.Properties greenwalltorchProps = BlockBehaviour.Properties.of()
+            .noCollision()
+            .instabreak()
+            .sound(SoundType.WOOD)
+            .noOcclusion()
+            .pushReaction(PushReaction.POPPED);
+            
+        greenwalltorchProps = ((HLightBlockProperties) greenwalltorchProps).setHLightEntity(green_torch);
+        GREEN_WALL_TORCH = register(ModBlockIds.GREEN_WALL_TORCH, 
+            SilverWallTorchBlock::new, 
+            greenwalltorchProps, 
+            false 
+        );
+
+        //blue-torch
+        BlockBehaviour.Properties bluetorchProps = BlockBehaviour.Properties.of()
+            .noCollision()
+            .instabreak()
+            .sound(SoundType.WOOD)
+            .noOcclusion()
+            .pushReaction(PushReaction.POPPED);
+            
+        bluetorchProps = ((HLightBlockProperties) bluetorchProps).setHLightEntity(blue_torch);
+        BLUE_TORCH = register(ModBlockIds.BLUE_TORCH, 
+            SilverTorchBlock::new, 
+            bluetorchProps, 
+            false 
+        );
+
+        //blue-wall-torch
+        BlockBehaviour.Properties bluewalltorchProps = BlockBehaviour.Properties.of()
+            .noCollision()
+            .instabreak()
+            .sound(SoundType.WOOD)
+            .noOcclusion()
+            .pushReaction(PushReaction.POPPED);
+            
+        bluewalltorchProps = ((HLightBlockProperties) bluewalltorchProps).setHLightEntity(blue_torch);
+        BLUE_WALL_TORCH = register(ModBlockIds.BLUE_WALL_TORCH, 
+            SilverWallTorchBlock::new, 
+            bluewalltorchProps, 
+            false 
+        );
 
         // ---------------------------------------------------
         // 注册方块并绑定 HLight
@@ -265,4 +397,39 @@ public class ModBlocks {
         .requiresCorrectToolForDrops()
         .sound(SoundType.STONE)
     , true);
+
+    public static Block SILVER_DOOR = register(ModBlockIds.SILVER_DOOR, (settings) -> new DoorBlock(ModBlockSetTypes.SILVER, settings), BlockBehaviour.Properties.of()
+        .mapColor(MapColor.METAL)
+        .strength(5.0F)
+        .noOcclusion()
+        .pushReaction(PushReaction.POPPED)
+    ,true);
+
+    public static Block SILVER_TRAPDOOR = register(ModBlockIds.SILVER_TRAPDOOR, (settings) ->new TrapDoorBlock(ModBlockSetTypes.SILVER, settings), BlockBehaviour.Properties.of()
+        .mapColor(MapColor.METAL)
+        .requiresCorrectToolForDrops()
+        .strength(5.0F)
+        .noOcclusion()
+        .isValidSpawn(Blocks::never)
+    , true);
+}
+
+
+//附属类系列
+class ModBlockSetTypes {
+    public static final BlockSetType SILVER = BlockSetTypeBuilder.copyOf(BlockSetType.IRON)
+        .openableByHand(false)
+        .openableByWindCharge(false)
+        .buttonActivatedByArrows(false)
+        .pressurePlateActivationRule(BlockSetType.PressurePlateSensitivity.EVERYTHING)
+        .soundType(SoundType.IRON)
+        .doorCloseSound(SoundEvents.COPPER_DOOR_CLOSE)
+        .doorOpenSound(SoundEvents.COPPER_DOOR_OPEN)
+        .trapdoorCloseSound(SoundEvents.COPPER_TRAPDOOR_CLOSE)
+        .trapdoorOpenSound(SoundEvents.COPPER_TRAPDOOR_OPEN)
+        .pressurePlateClickOffSound(SoundEvents.METAL_PRESSURE_PLATE_CLICK_OFF)
+        .pressurePlateClickOnSound(SoundEvents.METAL_PRESSURE_PLATE_CLICK_ON)
+        .buttonClickOffSound(SoundEvents.STONE_BUTTON_CLICK_OFF)
+        .buttonClickOnSound(SoundEvents.STONE_BUTTON_CLICK_ON)
+        .register(Identifier.fromNamespaceAndPath("silvercraft", "silver"));
 }
