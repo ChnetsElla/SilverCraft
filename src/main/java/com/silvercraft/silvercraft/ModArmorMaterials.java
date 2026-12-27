@@ -59,12 +59,12 @@ public class ModArmorMaterials {
         ItemTooltipCallback.EVENT.register((stack, context, tooltipType, lines) -> {
             // 如果物品属于银质盔甲标签
             if (stack.is(SILVER_ARMOR)) {
-                // 动态读取常量，并添加灰色提示
+                // 动态读取常量，并添加提示
                 lines.add(Component.translatable("tooltip.silvercraft.silver_fear")
                     .withStyle(ChatFormatting.DARK_GREEN));
                 // 银甲套装防护机制提示
                 lines.add(Component.translatable("tooltip.silvercraft.silver_guard")
-                    .withStyle(ChatFormatting.DARK_GREEN));
+                    .withStyle(ChatFormatting.GOLD));
             }
         });
     }

@@ -56,6 +56,8 @@ public class ModBlockIds {
 
     public static final ResourceKey<Block> SILVER_TRAPDOOR = create("silver_trapdoor");
 
+    public static final ResourceKey<Block> SILVER_BARS = create("silver_bars");
+
 
     public static final ResourceKey<Block> RED_TORCH = create("red_torch");
 

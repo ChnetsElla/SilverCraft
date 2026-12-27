@@ -1,7 +1,7 @@
 {
   "type": "minecraft:smelting",
-  "experience": 1.25,
-  "cookingtime": 800,
+  "experience": 10.25,
+  "cookingtime": 1800,
   "ingredient": "silvercraft:oxidation_silver_block",
   "result": {
     "id": "silvercraft:silver_block"

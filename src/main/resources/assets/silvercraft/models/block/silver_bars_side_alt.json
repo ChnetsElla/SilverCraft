@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/template_bars_side_alt",
+  "textures": {
+    "bars": "silvercraft:block/silver_bars",
+    "edge": "silvercraft:block/silver_bars"
+  }
+}

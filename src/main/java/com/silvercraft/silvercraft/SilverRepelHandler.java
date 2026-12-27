@@ -44,8 +44,6 @@ public final class SilverRepelHandler {
     private static final Identifier MELEE_DREAD_ID = Identifier.fromNamespaceAndPath("silvercraft", "silver_melee_dread");
     private static final AttributeModifier MELEE_DREAD = new AttributeModifier(MELEE_DREAD_ID, -MELEE_DAMAGE_REDUCTION, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
 
-    private static int tickCounter = 0;
-
     private static final HashMap<Integer, Long> NEXT_MELEE_SWING = new HashMap<>();
     private static final HashMap<Integer, Long> NEXT_RANGED_SHOT = new HashMap<>();
     private static final HashMap<Integer, Long> FLEE_NEXT_SHOT = new HashMap<>();
@@ -61,7 +59,13 @@ public final class SilverRepelHandler {
 
     public static void tick(Mob mob) {
         if (!(mob.level() instanceof ServerLevel server)) return;
-        if (!mob.isAlive() || !isRepelAffected(mob)) return;
+        if (!mob.isAlive() || !isRepelAffected(mob)) {
+            // 死亡/移除时清理该 mob 的全部状态条目，防止 Map 泄漏
+            if (!mob.isAlive()) {
+                cleanup(mob.getId());
+            }
+            return;
+        }
 
         // 检查并清理激怒状态，顺带判断是否依然处于激怒中
         boolean provoked = reconcileProvoked(mob, server);
@@ -73,7 +77,9 @@ public final class SilverRepelHandler {
         }
 
         if (!SILVER_MECHANIC_ENABLED) return;
-        if (++tickCounter % EVAL_INTERVAL != 0) return;
+        // 用每个 mob 自身的 tickCount 节流（此前是全局静态计数器，
+        // 被所有亡灵共享导致亡灵越多每个 mob 的评估间隔越长，机制时灵时不灵）
+        if (mob.tickCount % EVAL_INTERVAL != 0) return;
         
         // 如果处于激怒状态，不再处理逃跑逻辑，直接返回（交由原版追击）
         if (provoked) {
@@ -198,6 +204,15 @@ public final class SilverRepelHandler {
     public static void recordProvocation(Mob mob, Player player) {
         if (!isRepelAffected(mob) || !player.isAlive() || countSilverPieces(player) <= 0) return;
         PROVOKED.computeIfAbsent(mob.getId(), k -> new HashSet<>()).add(player.getUUID());
+    }
+
+    /** 清理指定 mob 的全部状态条目（死亡/移除时调用，防止 Map 泄漏） */
+    private static void cleanup(int mobId) {
+        NEXT_MELEE_SWING.remove(mobId);
+        NEXT_RANGED_SHOT.remove(mobId);
+        FLEE_NEXT_SHOT.remove(mobId);
+        PROVOKED.remove(mobId);
+        CORNER_STATE.remove(mobId);
     }
 
     // 【这就是你缺失的 reconcileProvoked，现已加入死后不记仇的规则】

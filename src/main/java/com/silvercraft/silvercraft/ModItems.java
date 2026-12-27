@@ -106,6 +106,11 @@ public class ModItems {
     public static final Item SILVER_NUGGET = register(ModItemIds.SILVER_NUGGET, Item::new, new Item.Properties());
 
     //工具与武器
+    //摄魂镜：右键亡灵将其临时收为随从（3 分钟，最多 5 只，详见 SoulCapturingHandler）
+    public static final Item SILVER_MIRROR = register(ModItemIds.SILVER_MIRROR, SoulCapturingMirrorItem::new, new Item.Properties()
+        .stacksTo(1)
+        .durability(64));
+
     public static final Item UNBLESSED_SILVER_SWORD = register(ModItemIds.UNBLESSED_SILVER_SWORD, Item::new, new Item.Properties()
         .sword(ModToolMaterials.SILVER, 1.0f, -2.4f));
 

@@ -40,7 +40,11 @@ public class SilverCraft implements ModInitializer, ClientModInitializer, DataGe
         ModParticles.initialize();
         ModPotions.initialize();
         SilverServerMonsterHandler.register();
+        SoulCapturingHandler.register();
         SilverArmorGuard.register();
+        ModEntities.initialize();
+        ModBiomes.initialize();
+        ModMultiblocks.initialize();
         ModItemGroup.initialize();
 
 	}
@@ -68,11 +72,20 @@ public class SilverCraft implements ModInitializer, ClientModInitializer, DataGe
         );
 
         ParticleProviderRegistry.getInstance().register(
-            ModParticles.SILVER_FLAME, 
+            ModParticles.SILVER_FLAME,
             FlameParticle.Provider::new // 复用原版火焰的渲染逻辑
         );
 
+        // 摄魂镜魂火：7 帧动画 + 尺寸呼吸（见 SoulWispParticle）
+        ParticleProviderRegistry.getInstance().register(
+            ModParticles.SOUL_WISP,
+            SoulWispParticle.Provider::new
+        );
+
         SilverArmorGlowFeature.register();
+
+        // 实体渲染器注册（见 ModEntities）
+        ModEntities.registerClientRenderers();
 
         ModToolMaterials.registerClientTooltips();
         ModArmorMaterials.registerClientArmortips();
@@ -90,9 +103,9 @@ public class SilverCraft implements ModInitializer, ClientModInitializer, DataGe
         FabricDataGenerator.Pack pack = fabricDataGenerator.createPack();
         
         // 示例：添加进度提供器
-//        pack.addProvider(ModAdvancementProvider::new); 
+        pack.addProvider(ModAdvancementProvider::new); 
         // 添加方块战利品表提供器，用于生成方块的战利品表数据
-//		pack.addProvider(ModBlockLootTableProvider::new);
+		pack.addProvider(ModBlockLootTableProvider::new);
     }
 
 	public static Identifier id(String path) {

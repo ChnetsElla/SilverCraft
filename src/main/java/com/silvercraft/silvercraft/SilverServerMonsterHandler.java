@@ -40,6 +40,14 @@ public class SilverServerMonsterHandler {
     );
 
         public static void register() {
+        // 玩家断开连接时清理其光源与残留光照方块（只注册一次；
+        // 之前写在 tick 回调内会每 tick 重复注册监听器，且捕获了错误的玩家变量）
+        ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> {
+            ServerPlayer quittingPlayer = handler.getPlayer();
+            removeLight(quittingPlayer);
+            LightCleaner.clear16ChunksAsync(quittingPlayer);
+        });
+
         ServerTickEvents.END_SERVER_TICK.register(server -> {
             for (ServerPlayer player : server.getPlayerList().getPlayers()) {
                 if (!player.isAlive() || player.isSpectator()) {
@@ -51,14 +59,6 @@ public class SilverServerMonsterHandler {
                     removeLight(player);
                     continue;
                 }
-
-                ServerPlayConnectionEvents.DISCONNECT.register((handler, quitServer) -> {
-                    // 换个变量名，比如 quittingPlayer
-                    ServerPlayer quittingPlayer = handler.getPlayer();
-                    removeLight(quittingPlayer);
-                    LightCleaner.clear16ChunksAsync(player);
-                });
-                
 
                 AABB scan = player.getBoundingBox().inflate(ModToolMaterials.GROWING_XZ_ACRION, ModToolMaterials.GROWING_Y_ACRION,ModToolMaterials.GROWING_XZ_ACRION);
                 var undeads = player.level().getEntitiesOfClass(Mob.class, scan,
@@ -72,7 +72,8 @@ public class SilverServerMonsterHandler {
                     double closestDist = undeads.stream()
                             .mapToDouble(m -> m.distanceTo(player))
                             .min().orElse(Double.MAX_VALUE);
-                    trigger = closestDist <= maxFollow;
+                    // 与客户端（SilverGlowAura）使用同一系数，保证光源与发光同步
+                    trigger = closestDist <= maxFollow * ModToolMaterials.UNDEAD_TRIGGER_RANGE_MULTIPLIER;
                 }
 
                 if (trigger) {
@@ -91,9 +92,13 @@ public class SilverServerMonsterHandler {
         return false;
     }
 
-    // 【新增】：检查主手和副手
+    // 【新增】：检查主手和副手（摄魂镜不算银具，不触发银光）
     private static boolean holdsSilverTool(ServerPlayer player) {
-        return player.getMainHandItem().is(SILVER_TOOLS) || player.getOffhandItem().is(SILVER_TOOLS);
+        return isSilverTool(player.getMainHandItem()) || isSilverTool(player.getOffhandItem());
+    }
+
+    private static boolean isSilverTool(net.minecraft.world.item.ItemStack stack) {
+        return stack.is(SILVER_TOOLS) && !(stack.getItem() instanceof SoulCapturingMirrorItem);
     }
 
     private static void placeLight(ServerPlayer player) {

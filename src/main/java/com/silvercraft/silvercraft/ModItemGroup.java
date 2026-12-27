@@ -70,6 +70,8 @@ public class ModItemGroup {
             output.accept(ModItems.BLUE_TORCH);
             output.accept(ModBlocks.SILVER_DOOR);
             output.accept(ModBlocks.SILVER_TRAPDOOR);
+            output.accept(ModBlocks.SILVER_BARS);
+            output.accept(ModItems.SILVER_MIRROR);
         }) .build();
 
     public static void initialize() {

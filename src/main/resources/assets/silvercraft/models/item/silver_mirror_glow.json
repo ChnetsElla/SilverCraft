@@ -1,0 +1,22 @@
+{
+  "parent": "minecraft:item/handheld",
+  "gui_light": "front",
+  "textures": {
+    "glow": "silvercraft:item/silver_mirror_glow",
+    "particle": "silvercraft:item/silver_mirror_glow"
+  },
+  "elements": [
+    {
+      "from": [0, 0, 7.4],
+      "to": [16, 16, 8.6],
+      "shade": false,
+      "light_emission": 15,
+      "faces": {
+        "north": { "uv": [16, 0, 0, 16], "texture": "#glow" },
+        "south": { "uv": [0, 0, 16, 16], "texture": "#glow" },
+        "up": { "uv": [0, 0, 16, 16], "texture": "#glow" },
+        "down": { "uv": [0, 0, 16, 16], "texture": "#glow" }
+      }
+    }
+  ]
+}

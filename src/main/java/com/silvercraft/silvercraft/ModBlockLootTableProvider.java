@@ -64,5 +64,12 @@ public class ModBlockLootTableProvider extends FabricBlockLootSubProvider {
 
         dropSelf(ModBlocks.RAW_SILVER_BLOCK);
         dropSelf(ModBlocks.SILVER_BLOCK);
+
+        dropSelf(ModBlocks.SILVER_TORCH);
+        dropSelf(ModBlocks.SILVER_LANTERN);
+        dropSelf(ModBlocks.SILVER_CHAIN);
+        dropSelf(ModBlocks.SILVER_DOOR);
+        dropSelf(ModBlocks.SILVER_TRAPDOOR);
+        dropSelf(ModBlocks.SILVER_BARS);
     }
 }

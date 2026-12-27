@@ -24,9 +24,37 @@ public class ModToolMaterials {
 
     public static final int SILVER_TOOLS_AND_WEAPONS_ADD_ATTACHS = 7;
 
+    /** 银具代价：每次攻击亡灵生物额外消耗的耐久值（在原版武器攻击消耗 1 点之上） */
+    public static final int SILVER_TOOLS_AND_WEAPONS_UNDEAD_DURABILITY_COST = 7;
+
+    /**
+     * 银具耐久附魔减免：耐久 I/II/III 分别将银蚀的额外耐久消耗减少 2/4/7 点
+     * （III 级时银蚀代价归零，耐久机制与普通 III 级耐久武器完全一致——
+     * 只剩原版武器攻击的 1 点消耗，继续走原版耐久概率减免）。
+     * 减免后的剩余消耗依然经 hurtAndBreak 参与原版耐久概率减免。
+     */
+    public static int getSilverErosionDurabilityCost(int unbreakingLevel) {
+        if (unbreakingLevel <= 0) return SILVER_TOOLS_AND_WEAPONS_UNDEAD_DURABILITY_COST;
+        int reduction = switch (Math.min(3, unbreakingLevel)) {
+            case 1 -> 2;
+            case 2 -> 4;
+            default -> 7; // III 及以上
+        };
+        return Math.max(0, SILVER_TOOLS_AND_WEAPONS_UNDEAD_DURABILITY_COST - reduction);
+    }
+
+    /** 银具附魔亡灵杀手：每级无视亡灵护甲的比例（V 级 = 1.0，完全无视护甲） */
+    public static final float SMITE_ARMOR_IGNORE_PER_LEVEL = 0.2F;
+
     public static final int GROWING_XZ_ACRION = 32;
 
     public static final int GROWING_Y_ACRION = 16;
+
+    /**
+     * 亡灵触发判定系数：附近亡灵的距离 ≤ 其追踪距离 × 此系数时，银具/银甲机制生效。
+     * 客户端（发光/粒子）与服务端（放置光源）必须使用同一系数，保证两者同步。
+     */
+    public static final double UNDEAD_TRIGGER_RANGE_MULTIPLIER = 1.1;
 
     public static final DataComponentType<String> CUSTOM_TOOLTIP_TOOLS = Registry.register(
         BuiltInRegistries.DATA_COMPONENT_TYPE,
@@ -67,8 +95,9 @@ public class ModToolMaterials {
     @Environment(EnvType.CLIENT)
     public static void registerClientTooltips() {
         ItemTooltipCallback.EVENT.register((stack, context, tooltipType, lines) -> {
-            // 如果物品属于银质工具/武器标签
-            if (stack.is(SILVER_TOOLS_AND_WEAPONS)) {
+            // 如果物品属于银质工具/武器标签（摄魂镜不显示银蚀伤害提示）
+            if (stack.is(SILVER_TOOLS_AND_WEAPONS)
+                    && !(stack.getItem() instanceof SoulCapturingMirrorItem)) {
                 // 动态读取常量，并添加灰色提示
                 lines.add(Component.translatable(" %s tooltip.silvercraft.silver_erosion".formatted(SILVER_TOOLS_AND_WEAPONS_ADD_ATTACHS))
                     .withStyle(ChatFormatting.DARK_GREEN));

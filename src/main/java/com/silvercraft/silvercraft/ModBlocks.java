@@ -7,18 +7,19 @@ import com.lighthlib.api.LightCurve;
 
 import java.util.function.Function;
 
-import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
-import net.fabricmc.fabric.api.biome.v1.BiomeSelectors;
 import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.fabricmc.fabric.api.object.builder.v1.block.type.BlockSetTypeBuilder;
 import net.minecraft.core.Registry;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.references.BlockItemIds;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.world.effect.MobEffect;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
@@ -26,6 +27,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.ChainBlock;
 import net.minecraft.world.level.block.DoorBlock;
+import net.minecraft.world.level.block.IronBarsBlock;
 import net.minecraft.world.level.block.LanternBlock;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.TorchBlock;
@@ -33,9 +35,9 @@ import net.minecraft.world.level.block.TrapDoorBlock;
 import net.minecraft.world.level.block.WallTorchBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.BlockSetType;
-import net.minecraft.world.level.levelgen.GenerationStep;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
+import net.minecraft.world.level.biome.Biomes;
 
 public class ModBlocks {
     public static Block register(ResourceKey<Block> blockKey, Function<BlockBehaviour.Properties, Block> blockFactory, BlockBehaviour.Properties settings, boolean shouldRegisterItem) {
@@ -48,14 +50,6 @@ public class ModBlocks {
         }
 
         return Registry.register(BuiltInRegistries.BLOCK, blockKey, block);
-    }
-
-    public static void registerOre(String name) {
-        BiomeModifications.addFeature(
-            BiomeSelectors.foundInOverworld(),
-            GenerationStep.Decoration.UNDERGROUND_ORES,
-            ResourceKey.create(Registries.PLACED_FEATURE, SilverCraft.id(name))
-        );
     }
 
     public static void initialize() {
@@ -80,10 +74,6 @@ public class ModBlocks {
         // CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.FUNCTIONAL_BLOCKS).register((creativeTab) -> creativeTab.accept(ModBlocks.SILVER_LANTERN));
         // CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.FUNCTIONAL_BLOCKS).register((creativeTab) -> creativeTab.accept(ModBlocks.SILVER_CHAIN));
 
-        // registerOre("oxidation_silver_ore_placed");
-        // registerOre("oxidation_sparse_silver_ore_placed");
-        // registerOre("silver_ore_placed");
-        // registerOre("sparse_silver_ore_placed");
     }
 
     public static Block SILVER_ORE = register(ModBlockIds.SILVER_ORE, Block::new ,  BlockBehaviour.Properties.of()
@@ -176,6 +166,7 @@ public class ModBlocks {
                 .HLightColor("#FFFFFF")
                 .colorCurve(LightCurve.VANILLA)
                 .intensityCurve(LightCurve.VANILLA)
+                .addStatusEffectOnEnter(MobEffects.REGENERATION, 800, 0)
                 
         ));
 
@@ -187,6 +178,7 @@ public class ModBlocks {
                 .HLightColor("#FFFFFF")
                 .colorCurve(LightCurve.VANILLA)
                 .intensityCurve(LightCurve.VANILLA)
+                .addStatusEffectOnEnter(MobEffects.REGENERATION, 800, 0)
         ));
 
         HLight red_torch = HLight.register(new HLight(
@@ -355,15 +347,22 @@ public class ModBlocks {
             true
         );
 
-        registerOre("oxidation_silver_ore_placed");
-        registerOre("oxidation_sparse_silver_ore_placed");
-        registerOre("silver_ore_placed");
-        registerOre("sparse_silver_ore_placed");
+        // 矿物生成挂载：统一走 ModWorldGen（见 data/silvercraft/worldgen/placed_feature/）
+        // 基础版排除硫磺洞（硫磺洞走下方专属大量版本，避免叠加）
+        ModWorldGen.registerOreExcluding("oxidation_silver_ore_placed", Biomes.SULFUR_CAVES);
+        ModWorldGen.registerOreExcluding("oxidation_sparse_silver_ore_placed", Biomes.SULFUR_CAVES);
+        ModWorldGen.registerOreExcluding("silver_ore_placed", Biomes.SULFUR_CAVES);
+        ModWorldGen.registerOreExcluding("sparse_silver_ore_placed", Biomes.SULFUR_CAVES);
+
+        // 硫磺洞专属：氧化稀矿与普通矿大量生成、矿脉更大、无空气暴露丢弃
+        ModWorldGen.registerOre("sulfur_caves_oxidation_silver_ore_placed", Biomes.SULFUR_CAVES);
+        ModWorldGen.registerOre("sulfur_caves_oxidation_sparse_silver_ore_placed", Biomes.SULFUR_CAVES);
 
     }
 
     public static Block SILVER_CHAIN = register(ModBlockIds.SILVER_CHAIN,  ChainBlock::new, BlockBehaviour.Properties.of()
         .strength(5.0f, 6.0f)
+        .requiresCorrectToolForDrops()
         .sound(SoundType.CHAIN)
         .noOcclusion()
     , true);
@@ -412,6 +411,14 @@ public class ModBlocks {
         .noOcclusion()
         .isValidSpawn(Blocks::never)
     , true);
+
+    public static Block SILVER_BARS = register(ModBlockIds.SILVER_BARS,SilverBarsBlock::new,BlockBehaviour.Properties.of()
+        .requiresCorrectToolForDrops()
+        .strength(5.0F, 6.0F)
+        .sound(SoundType.IRON)
+        .noOcclusion()
+    , true
+	);
 }
 
 

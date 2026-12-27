@@ -13,6 +13,8 @@ public class ModItemIds {
         return ResourceItem;
     }
 
+    public static final ResourceKey<Item> SILVER_MIRROR = create("silver_mirror");
+    
     public static final ResourceKey<Item> SUSPICIOUS_SUBSTANCE = create("suspicious_substance");
 
     public static final ResourceKey<Item> SILVER_APPLE = create("silver_apple");

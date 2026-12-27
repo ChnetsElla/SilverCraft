@@ -1,0 +1,21 @@
+{
+    "feature": "silvercraft:sulfur_caves_oxidation_silver_ore",
+    "placement": [
+        {
+            "type": "minecraft:count_on_every_layer",
+            "count": 20
+        },
+        {
+            "type": "minecraft:height_range",
+            "height": {
+                "type": "minecraft:uniform",
+                "min_inclusive": { "absolute": -64 },
+                "max_inclusive": { "absolute": 36 }
+            }
+        },
+        {
+            "type": "minecraft:biome",
+            "step": "underground_ores"
+        }
+    ]
+}

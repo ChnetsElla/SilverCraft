@@ -33,6 +33,11 @@ public final class SilverGlowAura {
     }
 
     private static void tick(Minecraft client) {
+        // 暂停时粒子引擎冻结但仍会接受 addParticle 入队——
+        // 若继续生成会无限堆积，恢复游戏时一次性爆发（表现为暂停后大量粒子）。
+        // 因此暂停期间直接跳过本 tick（发光状态保持暂停前的值，恢复后自然刷新）。
+        if (client.isPaused()) return;
+
         if (++tickCounter < 2) return;
         tickCounter = 0;
 
@@ -47,17 +52,24 @@ public final class SilverGlowAura {
         AABB scanBox = self.getBoundingBox().inflate(ModToolMaterials.GROWING_XZ_ACRION, ModToolMaterials.GROWING_Y_ACRION, ModToolMaterials.GROWING_XZ_ACRION);
 
         for (Player player : world.getEntitiesOfClass(Player.class, scanBox, p -> !p.isSpectator())) {
-            boolean hasSilver = holdsSilverTool(player) || wearsSilverArmor(player);
+            // 发光状态：按标签判定（含摄魂镜，镜面 glow 模型条件依赖此状态）
+            boolean hasSilver = player.getMainHandItem().is(SILVER_TOOLS) || player.getOffhandItem().is(SILVER_TOOLS)
+                    || wearsSilverArmor(player);
             if (hasSilver && isUndeadNear(world, player)) {
                 glowing.add(player.getId());
-                spawnParticles(world, player, client);
+                spawnParticles(world, player, client); // 粒子内部再排除摄魂镜
             }
         }
         SilverGlowState.setGlowingPlayers(glowing);
     }
 
     private static boolean holdsSilverTool(Player player) {
-        return player.getMainHandItem().is(SILVER_TOOLS) || player.getOffhandItem().is(SILVER_TOOLS);
+        return isSilverTool(player.getMainHandItem()) || isSilverTool(player.getOffhandItem());
+    }
+
+    /** 银具判定：摄魂镜不算银具（不产生白色灰烬粒子） */
+    private static boolean isSilverTool(net.minecraft.world.item.ItemStack stack) {
+        return stack.is(SILVER_TOOLS) && !(stack.getItem() instanceof SoulCapturingMirrorItem);
     }
 
     private static boolean wearsSilverArmor(Player player) {
@@ -76,7 +88,8 @@ public final class SilverGlowAura {
         
         double maxFollow = undeads.stream().mapToDouble(m -> m.getAttributeValue(Attributes.FOLLOW_RANGE)).max().orElse(35.0);
         double closestDist = undeads.stream().mapToDouble(m -> m.distanceTo(player)).min().orElse(Double.MAX_VALUE);
-        return closestDist <= maxFollow * 1.1;
+        // 与服务端（SilverServerMonsterHandler）使用同一系数，保证发光与光源同步
+        return closestDist <= maxFollow * ModToolMaterials.UNDEAD_TRIGGER_RANGE_MULTIPLIER;
     }
 
     private static void spawnParticles(ClientLevel world, Player player, Minecraft client) {

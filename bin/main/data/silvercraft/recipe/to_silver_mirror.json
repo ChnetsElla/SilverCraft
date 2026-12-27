@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    ".#.",
+    "#o#",
+    " = "
+  ],
+  "key": {
+    ".": "minecraft:gold_nugget",
+    "#": "silvercraft:silver_nugget",
+    "o": "minecraft:amethyst_shard",
+    "=": "silvercraft:silver_ingot"
+  },
+  "result": {
+    "id": "silvercraft:silver_mirror"
+  }
+}

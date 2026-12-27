@@ -45,7 +45,14 @@
     "item.silvercraft.silver_wolf_armor" : "镀银狼铠",
     " 7 tooltip.silvercraft.silver_erosion" : " 7 对亡灵的银蚀伤害",
     "tooltip.silvercraft.silver_fear" : "对亡灵产生银惧",
-    "tooltip.silvercraft.silver_guard" : "全装银甲：抵御中毒扣血并消耗耐久，低生命时自愈",
+    "tooltip.silvercraft.silver_guard" : "全装时净化疗愈",
     "item.silvercraft.silver_door" : "银门",
-    "item.silvercraft.silver_trapdoor" : "银活板门"
+    "item.silvercraft.silver_trapdoor" : "银活板门",
+    "item.silvercraft.silver_mirror" : "摄魂镜",
+    "message.silvercraft.soul_mirror.not_undead" : "摄魂镜只能作用于亡灵生物",
+    "message.silvercraft.soul_mirror.captured" : "已摄魂：%1$s（%2$s/%3$s），持续 3 分钟",
+    "message.silvercraft.soul_mirror.already_captured" : "%1$s 已是你的随从",
+    "message.silvercraft.soul_mirror.oldest_released" : "随从已达上限，最早的 %1$s 已被释放",
+    "message.silvercraft.soul_mirror.unknown_soul" : "未知的灵魂",
+    "item.silvercraft.silver_bars" : "银栏杆"
 }

@@ -21,6 +21,15 @@ loom {
 //			sourceSet sourceSets.client
 		}
 	}
+
+	// GameTest 专用运行配置：gradlew runGameTestServer
+	runs {
+		create("gameTestServer") {
+			server()
+			name "Game Test Server"
+			property "fabric-api.gametest", "true"
+		}
+	}
 }
 
 dependencies {
@@ -30,7 +39,7 @@ dependencies {
 
 	// Fabric API. This is technically optional, but you probably want it anyway.
 	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
-	implementation files("libs/lighthlib-fabric-beta-niris-v1.4.jar")
+	implementation files("libs/lighthlib-fabric-alpha-v1.5.jar")
 }
 
 processResources {

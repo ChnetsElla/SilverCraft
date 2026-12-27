@@ -16,6 +16,10 @@
         "silvercraft:oxidation_rich_silver_ore",
         "silvercraft:oxidation_deepslate_rich_silver_ore",
         "silvercraft:oxidation_raw_silver_block",
-        "silvercraft:oxidation_silver_block"
+        "silvercraft:oxidation_silver_block",
+        "silvercraft:silver_chain",
+        "silvercraft:silver_trapdoor",
+        "silvercraft:silver_door",
+        "silvercraft:silver_lantern"
     ]
 }

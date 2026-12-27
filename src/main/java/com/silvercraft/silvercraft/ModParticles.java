@@ -12,6 +12,9 @@ public class ModParticles {
 
     public static final SimpleParticleType SILVER_FLAME = FabricParticleTypes.simple();
 
+    /** 摄魂镜魂火：7 帧动画贴图（见 particles/soul_wisp.json） */
+    public static final SimpleParticleType SOUL_WISP = FabricParticleTypes.simple();
+
     public static void initialize() {
         // 直接注册即可，Fabric 的 simple() 返回类型已适配 Registry.register
         Registry.register(
@@ -22,8 +25,14 @@ public class ModParticles {
 
         Registry.register(
             BuiltInRegistries.PARTICLE_TYPE,
-            Identifier.fromNamespaceAndPath("silvercraft", "silver_flame"), 
+            Identifier.fromNamespaceAndPath("silvercraft", "silver_flame"),
             SILVER_FLAME
+        );
+
+        Registry.register(
+            BuiltInRegistries.PARTICLE_TYPE,
+            Identifier.fromNamespaceAndPath("silvercraft", "soul_wisp"),
+            SOUL_WISP
         );
     }
 

@@ -10,7 +10,10 @@
 		"MeleeAttackMixin",
 		"SkeletonShootMixin",
 		"DrownedShootMixin",
-		"PoisonEffectMixin"
+		"PoisonEffectMixin",
+		"ItemStackHurtEnemyMixin",
+		"EnchantmentMixin",
+		"CombatRulesMixin"
 	],
 	"client": [
 		"HudMixin"

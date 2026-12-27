@@ -23,6 +23,9 @@
 		],
 		"fabric-datagen": [
 			"com.silvercraft.silvercraft.SilverCraft"
+		],
+		"fabric-gametest": [
+			"com.silvercraft.silvercraft.SilverGameTests"
 		]
 	},
 	"mixins": [
